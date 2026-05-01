@@ -1,0 +1,129 @@
+# DAMIQ Dataverse — schema index for all 7 domains
+#
+# Each domain follows the same shape:
+#   - Provenance fields (master_id, source_systems, source_record_ids,
+#     match_confidence, status, merged_into, last_mastered_at)
+#   - Domain-specific fields
+#   - Alternate keys for natural identifiers
+#
+# See asset.yaml for a fully-built example. The other domains follow
+# the same shape; a single-page summary is below for the others.
+
+domains:
+
+  customer:
+    schema_name: damiq_customer
+    display_name: DAMIQ Customer
+    primary_name: damiq_full_name
+    domain_fields:
+      - { name: damiq_customer_type, type: optionset, options: [individual, business] }
+      - { name: damiq_first_name,    type: string,    max_length: 100 }
+      - { name: damiq_last_name,     type: string,    max_length: 100 }
+      - { name: damiq_full_name,     type: string,    max_length: 250 }
+      - { name: damiq_legal_business_name, type: string, max_length: 250 }
+      - { name: damiq_email,         type: string,    max_length: 200, format: email }
+      - { name: damiq_phone,         type: string,    max_length: 50 }
+      - { name: damiq_date_of_birth, type: datetime,  format: dateonly }
+      - { name: damiq_loyalty_id,    type: string,    max_length: 50 }
+      - { name: damiq_consent_marketing, type: boolean }
+      # Address as related table or flattened — flatten for simplicity here
+      - { name: damiq_address_line_1, type: string, max_length: 250 }
+      - { name: damiq_address_line_2, type: string, max_length: 250 }
+      - { name: damiq_address_city,  type: string, max_length: 100 }
+      - { name: damiq_address_region, type: string, max_length: 100 }
+      - { name: damiq_address_postal_code, type: string, max_length: 30 }
+      - { name: damiq_address_country, type: string, max_length: 50 }
+
+  product:
+    schema_name: damiq_product
+    display_name: DAMIQ Product
+    primary_name: damiq_name
+    domain_fields:
+      - { name: damiq_sku,         type: string, max_length: 100, required: true }
+      - { name: damiq_name,        type: string, max_length: 250, required: true }
+      - { name: damiq_description, type: memo }
+      - { name: damiq_brand,       type: string, max_length: 100 }
+      - { name: damiq_category,    type: string, max_length: 200 }
+      - { name: damiq_sub_category, type: string, max_length: 200 }
+      - { name: damiq_unit_of_measure, type: string, max_length: 30 }
+      - { name: damiq_list_price,  type: money }
+      - { name: damiq_currency,    type: string, max_length: 3 }
+      - { name: damiq_lifecycle,   type: optionset, options: [new, active, discontinued, seasonal] }
+      - { name: damiq_attributes_json, type: memo, description: "JSON map of additional attributes" }
+
+  vendor:
+    schema_name: damiq_vendor
+    display_name: DAMIQ Vendor
+    primary_name: damiq_legal_name
+    domain_fields:
+      - { name: damiq_legal_name,    type: string, max_length: 250, required: true }
+      - { name: damiq_trading_name,  type: string, max_length: 250 }
+      - { name: damiq_tax_id,        type: string, max_length: 50 }
+      - { name: damiq_duns_number,   type: string, max_length: 20 }
+      - { name: damiq_contact_email, type: string, max_length: 200, format: email }
+      - { name: damiq_contact_phone, type: string, max_length: 50 }
+      - { name: damiq_tier,          type: optionset, options: [strategic, preferred, approved, unapproved] }
+      - { name: damiq_onboarded_at,  type: datetime, format: dateonly }
+      # Address flattened (same as customer)
+
+  asset:
+    # See asset.yaml for the full schema. Same provenance + domain fields.
+    schema_name: damiq_asset
+    display_name: DAMIQ Asset
+    primary_name: damiq_asset_tag
+    notes: See asset.yaml for full schema.
+
+  location:
+    schema_name: damiq_location
+    display_name: DAMIQ Location
+    primary_name: damiq_name
+    domain_fields:
+      - { name: damiq_location_code, type: string, max_length: 50, required: true }
+      - { name: damiq_name,          type: string, max_length: 250, required: true }
+      - { name: damiq_location_type, type: optionset, options: [headquarters, regional_office, store, distribution_center, warehouse, plant, data_center, service_point] }
+      - { name: damiq_parent_location, type: lookup, target: damiq_location }
+      - { name: damiq_region_owner,  type: string, max_length: 200 }
+      - { name: damiq_timezone,      type: string, max_length: 50 }
+      - { name: damiq_operational_since, type: datetime, format: dateonly }
+      - { name: damiq_latitude,      type: decimal, precision: 6 }
+      - { name: damiq_longitude,     type: decimal, precision: 6 }
+      # Address flattened
+
+  employee:
+    schema_name: damiq_employee
+    display_name: DAMIQ Employee
+    primary_name: damiq_employee_number
+    domain_fields:
+      - { name: damiq_employee_number, type: string, max_length: 50, required: true }
+      - { name: damiq_iam_username,    type: string, max_length: 100 }
+      - { name: damiq_first_name,      type: string, max_length: 100, required: true }
+      - { name: damiq_last_name,       type: string, max_length: 100, required: true }
+      - { name: damiq_preferred_name,  type: string, max_length: 100 }
+      - { name: damiq_work_email,      type: string, max_length: 200, format: email }
+      - { name: damiq_work_phone,      type: string, max_length: 50 }
+      - { name: damiq_job_title,       type: string, max_length: 200 }
+      - { name: damiq_department,      type: string, max_length: 200 }
+      - { name: damiq_manager,         type: lookup, target: damiq_employee }
+      - { name: damiq_employment_type, type: optionset, options: [full_time, part_time, contract, intern] }
+      - { name: damiq_status,          type: optionset, options: [active, on_leave, terminated, retired, contractor] }
+      - { name: damiq_primary_location, type: lookup, target: damiq_location }
+      - { name: damiq_hire_date,       type: datetime, format: dateonly }
+      - { name: damiq_termination_date, type: datetime, format: dateonly }
+
+  counterparty:
+    schema_name: damiq_counterparty
+    display_name: DAMIQ Counterparty
+    primary_name: damiq_legal_name
+    domain_fields:
+      - { name: damiq_legal_entity_id, type: string, max_length: 50, required: true }
+      - { name: damiq_lei,             type: string, max_length: 20 }
+      - { name: damiq_legal_name,      type: string, max_length: 250, required: true }
+      - { name: damiq_trading_name,    type: string, max_length: 250 }
+      - { name: damiq_counterparty_type, type: optionset, options: [corporate, institution, sovereign, individual, spv] }
+      - { name: damiq_role,            type: optionset, options: [customer, vendor, both, internal] }
+      - { name: damiq_parent_le,       type: lookup, target: damiq_counterparty }
+      - { name: damiq_ultimate_parent_le, type: lookup, target: damiq_counterparty }
+      - { name: damiq_country_of_incorporation, type: string, max_length: 50 }
+      - { name: damiq_incorporation_date, type: datetime, format: dateonly }
+      - { name: damiq_sanctions_status, type: string, max_length: 50 }
+      - { name: damiq_kyc_last_reviewed, type: datetime, format: dateonly }

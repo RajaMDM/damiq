@@ -1,0 +1,6 @@
+asset_no,serial_num,asset_name,asset_class,asset_subtype,manufacturer,model_no,site_code,criticality,lifecycle,install_dt,purchase_cost,currency
+HF-PMP-00412,SN-BLR-2021-9912,Centrifugal Pump Unit 12,INDUSTRIAL,centrifugal pump,GraingerWorks,GW-CP-450,HF-PLT-NORTH,high,Operational,2021-04-15,47500.00,USD
+HF-MTR-00514,SN-MTR-09812,Conveyor Motor #14,INDUSTRIAL,induction motor,VoltCraft,VC-IM-37,HF-PLT-NORTH,medium,Operational,2019-08-22,8200.00,USD
+HF-HVAC-001,HVAC-9921,Roof HVAC Unit Plant North,FACILITY,rooftop unit,ClimaCore,CC-RTU-25,HF-PLT-NORTH,medium,Under_Maintenance,2017-06-01,32100.00,USD
+HF-LAP-1102,LT-X1-77293,ThinkPad X1 - Engineering Pool 02,IT,laptop,Lenovo,X1 Carbon Gen 11,HF-OFF-MAIN,low,Operational,2024-02-10,2450.00,USD
+HF-SVR-3301,SN-DELL-PE740-22,PowerEdge R740 - Rack 3 - Slot 1,IT,server,Dell,PowerEdge R740,HF-DC-SOUTH,high,Operational,2020-11-01,9800.00,USD

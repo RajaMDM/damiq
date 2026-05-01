@@ -1,0 +1,4 @@
+counterparty_id,lei_code,legal_entity,alias,cp_type,function,parent_id,ultimate_parent,incorp_country,incorp_dt,kyc_review,sanctions
+VTY-CP-9921,529900T8BM49AURSDO55,Wattlebrook Holdings Ltd,Wattlebrook,Corporate,Customer & Vendor,,,United Kingdom,15/04/2002,02-Nov-2025,Clear
+VTY-CP-9922,549300CPMUKQOTM5KS66,"Caldera Energy Holdings, Inc.",,Corporate,Vendor,VTY-CP-9924,VTY-CP-9924,USA,22/11/1998,14-Aug-2025,Clear
+VTY-CP-9923,549300SOMETESTCODE12,Aurelian Macro Fund LP,Aurelian Macro,SPV,Customer,,,Cayman Islands,08/06/2019,21-Mar-2026,Clear

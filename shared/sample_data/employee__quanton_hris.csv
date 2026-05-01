@@ -1,0 +1,5 @@
+emp_no,first,last,preferred,work_email,title,dept,manager_emp,type,status,loc_code,hired
+Q-EMP-10001,Devanshi,Krishnamurthy,Dev,dev.k@quanton.example,Senior MDM Architect,Data & Analytics,Q-EMP-10042,FULL_TIME,ACTIVE,HF-OFF-MAIN,2018-03-12
+Q-EMP-10042,Anouk,Pellegrini,,a.pellegrini@quanton.example,VP Data Engineering,Data & Analytics,,FULL_TIME,ACTIVE,HF-OFF-MAIN,2014-09-01
+Q-EMP-10117,Idris,Halim,,idris.halim@quanton.example,Data Steward — Asset,Data Governance,Q-EMP-10001,FULL_TIME,ACTIVE,HF-PLT-NORTH,2022-01-17
+Q-EMP-10204,Renske,Vaarwerk,,r.vaarwerk@quanton.example,Contract Data Engineer,Data & Analytics,Q-EMP-10042,CONTRACT,ACTIVE,HF-OFF-MAIN,2024-08-05

@@ -1,0 +1,4 @@
+supplier_code,legal_name,vat_number,duns_number,street,city,region,zip,iso_country,ar_email,phone_e164,category
+MG-S-7821,Northwind Components G.m.b.H.,DE123456789,123456789,Industriestrasse 14,München,Bayern,80339,DEU,AR@northwind-components.example,+498912345678,Strategic
+MG-S-7822,Stratamatter Corp,US-EIN-553311009,55-331-1009,240 Foundry Way,Pittsburgh,PA,15201,USA,ap@stratamatter.example,+14125550199,Preferred
+MG-S-7823,Cobalt Industrial Solutions Inc,,445566770,1700 Industrial Parkway,Houston,Texas,77032,USA,ap@cobaltind.example,+1-713-555-0142,Approved

@@ -1,0 +1,61 @@
+# DAMIQ Dataverse schema — Asset domain (master)
+#
+# Use this as the source of truth for hand-building the Dataverse table.
+# Field types map to standard Dataverse data types.
+# Provenance fields are common to every DAMIQ master table.
+
+table:
+  schema_name: damiq_asset
+  display_name: DAMIQ Asset
+  display_collection_name: DAMIQ Assets
+  description: |
+    Mastered asset record. Hierarchical (parent-child via parent_asset_id),
+    lifecycle-aware, with provenance back to source systems.
+  ownership: organization
+
+  primary_key:
+    schema_name: damiq_assetid
+    type: uniqueidentifier
+
+  primary_name:
+    schema_name: damiq_asset_tag
+    display_name: Asset Tag
+    type: string
+    max_length: 100
+    required: true
+
+  alternate_keys:
+    - { name: AK_serial, fields: [damiq_serial_number] }
+    - { name: AK_asset_tag, fields: [damiq_asset_tag] }
+
+  fields:
+    # ---- Provenance (common to every DAMIQ master table) ----
+    - { schema_name: damiq_master_id,         display_name: Master ID,       type: string,   max_length: 80, required: true }
+    - { schema_name: damiq_source_systems,    display_name: Source Systems,  type: string,   max_length: 500 }
+    - { schema_name: damiq_source_record_ids, display_name: Source IDs JSON, type: memo,     description: "JSON dict source -> [ids]" }
+    - { schema_name: damiq_match_confidence,  display_name: Match Confidence, type: decimal, precision: 4 }
+    - { schema_name: damiq_status,            display_name: Status,          type: optionset, options: [active, inactive, merged, suppressed] }
+    - { schema_name: damiq_merged_into,       display_name: Merged Into,     type: lookup,   target: damiq_asset }
+    - { schema_name: damiq_last_mastered_at,  display_name: Last Mastered At, type: datetime }
+
+    # ---- Domain-specific ----
+    - { schema_name: damiq_serial_number,     display_name: Serial Number,   type: string,   max_length: 100 }
+    - { schema_name: damiq_name,              display_name: Name,            type: string,   max_length: 250, required: true }
+    - { schema_name: damiq_description,       display_name: Description,     type: memo }
+    - { schema_name: damiq_asset_class,       display_name: Asset Class,     type: optionset, options: [industrial, it, facility, fleet, instrument, office] }
+    - { schema_name: damiq_asset_type,        display_name: Asset Type,      type: string,   max_length: 100 }
+    - { schema_name: damiq_manufacturer,      display_name: Manufacturer,    type: string,   max_length: 200 }
+    - { schema_name: damiq_model_number,      display_name: Model Number,    type: string,   max_length: 100 }
+    - { schema_name: damiq_parent_asset,      display_name: Parent Asset,    type: lookup,   target: damiq_asset }
+    - { schema_name: damiq_location,          display_name: Location,        type: lookup,   target: damiq_location }
+    - { schema_name: damiq_custodian_employee, display_name: Custodian,      type: lookup,   target: damiq_employee }
+    - { schema_name: damiq_lifecycle_state,   display_name: Lifecycle State, type: optionset, options: [planned, ordered, installed, operational, under_maintenance, decommissioned, disposed] }
+    - { schema_name: damiq_install_date,      display_name: Install Date,    type: datetime, format: dateonly }
+    - { schema_name: damiq_decommission_date, display_name: Decommission Date, type: datetime, format: dateonly }
+    - { schema_name: damiq_purchase_cost,     display_name: Purchase Cost,   type: money }
+    - { schema_name: damiq_currency,          display_name: Currency,        type: string,   max_length: 3 }
+    - { schema_name: damiq_criticality,       display_name: Criticality,     type: string,   max_length: 50 }
+
+  indexes:
+    - { name: IX_damiq_master_id, fields: [damiq_master_id], unique: true }
+    - { name: IX_damiq_serial,    fields: [damiq_serial_number] }

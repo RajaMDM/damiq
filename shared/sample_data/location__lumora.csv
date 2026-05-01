@@ -1,0 +1,5 @@
+site_code,site_name,type,parent,addr,city,region,zip,country,lat,lon,tz,since
+LUM-STR-101,Lumora SF Mission,STORE,LUM-REG-WEST,2390 Mission St,San Francisco,CA,94110,US,37.7593,-122.4187,America/Los_Angeles,2018-09-15
+LUM-STR-102,Lumora Oakland Broadway,STORE,LUM-REG-WEST,1850 Broadway,Oakland,CA,94612,US,37.8044,-122.2712,America/Los_Angeles,2019-04-22
+LUM-DC-301,Lumora West DC,DISTRIBUTION_CENTER,LUM-REG-WEST,8200 W Cargo Way,Stockton,CA,95206,US,37.9577,-121.2908,America/Los_Angeles,2017-01-10
+LUM-STR-201,Lumora London Spitalfields,STORE,LUM-REG-EMEA,108 Commercial St,London,Greater London,E1 6LZ,GB,51.5181,-0.0750,Europe/London,2020-11-18

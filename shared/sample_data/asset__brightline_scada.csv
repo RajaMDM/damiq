@@ -1,0 +1,4 @@
+tag_id,device_serial,description,category,type,make,model,facility,criticality_tier,state,commissioned,capex_value,ccy
+BL.PUMP.NORTH.012,BLR-2021-9912,Pump 12 - Process Water - Plant North,industrial,pump (centrifugal),Grainger Works,GW-CP-450,Plant North,1,running,15-Apr-2021,"47,500",USD
+BL.MTR.NORTH.014,MTR-09812,Motor 14 (Conveyor),industrial,motor,VoltCraft,VC-IM-37,Plant North,2,running,22 Aug 2019,8200,USD
+BL.SENS.SOUTH.044,FT-44-22191,Flow Transmitter SOUTH-044,instrument,flow transmitter,MeasurePro,MP-FT-200,Plant South,2,running,2022-09-30,2150,USD

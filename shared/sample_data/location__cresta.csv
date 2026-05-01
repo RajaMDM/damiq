@@ -1,0 +1,4 @@
+location_id,location_label,loc_type,parent_id,street_address,city_name,state_province,postal,iso2,latitude,longitude,timezone_iana,opened_on
+CR-LOC-887,Mission Street SF Store,Retail Store,CR-REG-CALIF,2390 Mission Street,San Francisco,California,94110-3215,US,37.7593,-122.4187,America/Los_Angeles,09/15/2018
+CR-LOC-902,Stockton DC West,DC,CR-REG-CALIF,8200 West Cargo Way,Stockton,CA,95206,USA,37.9577,-121.2908,America/Los_Angeles,01/10/2017
+CR-LOC-915,Cresta Brooklyn Hub,Retail Store,CR-REG-EAST,615 Atlantic Ave,Brooklyn,NY,11217,US,40.6840,-73.9772,America/New_York,03/02/2023

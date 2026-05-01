@@ -1,0 +1,5 @@
+username,display_name,email,department,title_in_iam,iam_status,manager_username,office,started
+dkrishnamurthy,"Krishnamurthy, Devanshi",dev.k@quanton.example,Data and Analytics,Sr. MDM Architect,Enabled,apellegrini,Main Office,12-Mar-2018
+apellegrini,"Pellegrini, Anouk",a.pellegrini@quanton.example,Data and Analytics,"VP, Data Engineering",Enabled,,Main Office,01-Sep-2014
+ihalim,"Halime, Idris",idris.halim@quanton.example,Data Governance,"Data Steward, Assets",Enabled,dkrishnamurthy,Plant North,17-Jan-2022
+ngustafson,"Gustafson, Niels",niels.g@quanton.example,Operations,Operations Lead,Disabled,,Plant South,11-Feb-2017

@@ -1,0 +1,4 @@
+le_id,lei,legal_name,trade_name,type,role,parent_le,ultimate_parent_le,country_of_incorp,incorp_date,kyc_last,sanctions_status
+ALD-LE-66781,529900T8BM49AURSDO55,Wattlebrook Holdings Limited,Wattlebrook,CORPORATE,BOTH,,,GB,2002-04-15,2025-11-02,clear
+ALD-LE-66782,549300CPMUKQOTM5KS66,Caldera Energy Holdings Inc.,Caldera Energy,CORPORATE,VENDOR,ALD-LE-66801,ALD-LE-66801,US,1998-11-22,2025-08-14,clear
+ALD-LE-66801,529900HK37PJWMP3D188,Caldera Group Holdings Plc,Caldera Group,CORPORATE,INTERNAL,,,GB,1985-06-30,2025-09-01,clear

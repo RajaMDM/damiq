@@ -1,0 +1,18 @@
+# Core
+pandas>=2.2.0
+numpy>=1.26.0
+pydantic>=2.6.0
+
+# ML / AI
+scikit-learn>=1.4.0
+sentence-transformers>=2.7.0
+
+# Optional: Anthropic API (for LLM-based DQ rule generation)
+anthropic>=0.34.0
+
+# Utilities
+python-dateutil>=2.9.0
+rapidfuzz>=3.6.0
+
+# Development / testing
+pytest>=8.0.0

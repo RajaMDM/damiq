@@ -1,0 +1,35 @@
+# DAMIQ — docker-compose
+# Three services: API (FastAPI), Steward UI (Streamlit), and a one-shot CLI demo.
+#
+# Up:
+#   docker compose -f runtimes/docker/docker-compose.yml up
+# API:        http://localhost:8080/health
+# Steward UI: http://localhost:8501
+
+version: "3.9"
+
+services:
+  api:
+    build:
+      context: ../..
+      dockerfile: runtimes/docker/Dockerfile
+    image: damiq:latest
+    command: uvicorn runtimes.api.main:app --host 0.0.0.0 --port 8080
+    ports:
+      - "8080:8080"
+
+  steward:
+    build:
+      context: ../..
+      dockerfile: runtimes/docker/Dockerfile
+    image: damiq:latest
+    command: streamlit run runtimes/streamlit/app.py --server.port 8501 --server.address 0.0.0.0
+    ports:
+      - "8501:8501"
+
+  demo:
+    build:
+      context: ../..
+      dockerfile: runtimes/docker/Dockerfile
+    image: damiq:latest
+    command: python -m runtimes.cli.damiq run --domain asset

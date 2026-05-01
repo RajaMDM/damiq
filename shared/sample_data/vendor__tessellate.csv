@@ -1,0 +1,4 @@
+vend_id,vendor_name,tax_id,duns,address1,city,state,postal,country,contact_email,phone,tier
+TES-V-30021,Northwind Components GmbH,DE123456789,12-345-6789,Industriestraße 14,Munich,BY,80339,DE,ar@northwind-components.example,+49 89 1234 5678,STRATEGIC
+TES-V-30022,Pinemark Logistics Ltd,GB987654321,98-765-4321,Unit 7 Pinegrove Estate,Manchester,,M15 4FN,GB,billing@pinemark.example,+44 161 555 0011,PREFERRED
+TES-V-30023,Cobalt Industrial Solutions,US-EIN-994455667,44-556-6770,1700 Industrial Pkwy,Houston,TX,77032,US,ap@cobaltind.example,+1-713-555-0142,APPROVED

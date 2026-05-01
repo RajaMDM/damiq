@@ -1,0 +1,6 @@
+customer_number,full_name,primary_email,phone_number,birth_date,street,city,region,zip_code,country_code,loyalty_membership,marketing_consent
+CR-7782,Aria Quin,ARIA.QUINN@EXAMPLE.COM,(415) 555-0188,04/12/1989,47 linden avenue,Oakland,California,94612-0001,US,,Y
+CR-7783,Marcus Bellwether,marcus.b@example.com,+14155550142,1976-11-03,12 Mariposa Street,San Francisco,CA,94107,US,,N
+CR-7784,Hannelore Brooks,h.brooks@example.com,+1 (646) 555-0167,1981-06-15,1300 Avenue of the Americas,New York,NY,10019,US,CR-LOYAL-44781,Y
+CR-7785,Priya Vance,priya.vance@example.com,020 7946 0958,1992-07-22,8 Carlisle Mews,London,Greater London,NW1 5LX,GB,,Y
+CR-7786,Wattlebrook Holdings Ltd,ar@wattlebrook.example,+44 20 7946 0123,,120 Cheapside,London,,EC2V 6DN,GB,,N

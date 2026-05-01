@@ -1,0 +1,6 @@
+cust_id,first_nm,last_nm,email_addr,mobile,dob,addr_line,city,state,postal,country,loyalty_no
+LUM-1001,Aria,Quinn,aria.quinn@example.com,+1-415-555-0188,1989-04-12,47 Linden Ave,Oakland,CA,94612,USA,LUMA-99014
+LUM-1002,Marcus,Bellweather,m.bellweather@example.com,415.555.0142,1976-11-03,12 Mariposa St,San Francisco,CA,94107,USA,LUMA-99021
+LUM-1003,Priya,Vance,priya.vance@example.com,+44 20 7946 0958,1992-07-22,8 Carlisle Mews,London,,NW1 5LX,United Kingdom,LUMA-99033
+LUM-1004,Theo,Okafor,theo.okafor@example.com,+971-50-555-0117,1985-02-18,"Villa 22, Al Wasl Rd",Dubai,,00000,UAE,LUMA-99045
+LUM-1005,Sofia,Larkspur,sofia.l@example.com,+1-212-555-0199,1994-09-30,210 W 21st St Apt 4B,New York,NY,10011,USA,LUMA-99057
